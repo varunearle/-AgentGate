@@ -6,7 +6,7 @@
   "main": "dist/relay.js",
   "scripts": {
     "build": "tsc",
-    "start": "node --env-file=.env dist/relay.js",
+    "start": "node dist/relay.js",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

@@ -347,7 +347,7 @@ export function createRelayServer(config: RelayConfig): RelayServer {
     listen: (port) =>
       new Promise((resolve, reject) => {
         httpServer.once("error", reject);
-        httpServer.listen(port, "127.0.0.1", () => {
+        httpServer.listen(port, "0.0.0.0", () => {
           httpServer.off("error", reject);
           const address = httpServer.address();
           if (!address || typeof address === "string") {
