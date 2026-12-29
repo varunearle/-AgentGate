@@ -2,6 +2,8 @@
 
 An independent, phone-based human authorization layer for AI coding agents — the AI can propose an action, but only a signed, action-bound authorization from a separate device can let it execute.
 
+**[Try the browser demo](https://varunearle.github.io/-AgentGate/)**: play both the agent and the phone. It uses the real risk rules, and nothing is ever run.
+
 ## Problem
 
 AI coding agents are moving from suggesting code to autonomously executing commands, modifying files, pushing code, accessing databases, and deploying applications. Existing agent workflows often provide confirmation prompts, but these approvals can remain inside the same environment controlled by the agent — making the human approval mechanism a weak trust boundary. Developers face a gap between giving AI the autonomy needed to work efficiently and retaining meaningful human control over high-impact actions.
