@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentGate demo</title><meta name="description" content="Try AgentGate in your browser: send a risky AI agent action, then approve or deny it on the phone.">
+<style>
+:root{color-scheme:dark;--gold:#ffd700;--line:#3a3a3e;--text:#fff;--soft:#c9c9cf}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#000;color:var(--text);font:17px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:40px 20px 60px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.02;margin:0 0 14px;font-weight:850;letter-spacing:-.03em;max-width:16ch}
+h2{font-size:21px;margin:0 0 14px}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+section{min-width:0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input:not([type=checkbox]),select{width:100%;font:16px ui-monospace,Menlo,monospace;color:var(--text);background:#131315;border:1px solid #6b6b72;padding:11px;border-radius:4px}
+button{font:700 16px system-ui,sans-serif;padding:12px 18px;border-radius:4px;border:1px solid #6b6b72;background:#1b1b1e;color:var(--text);cursor:pointer}
+button:hover{border-color:var(--gold)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.main{background:var(--gold);color:#000;border-color:var(--gold)}
+#samples{display:flex;flex-wrap:wrap;gap:8px}#samples button{font-weight:500;padding:8px 12px}
+#form .main{margin-top:18px}
+#phone{border:9px solid #29292d;border-radius:34px;padding:26px 20px;min-height:430px;background:#0a0a0b}
+#idle{color:var(--soft);margin-top:120px;text-align:center}
+#risk{display:inline-block;font-weight:800;padding:4px 10px;background:#2c2c30}
+#risk[data-tier=HIGH]{background:#ff4438;color:#000}#risk[data-tier=MEDIUM]{background:var(--gold);color:#000}#risk[data-tier=LOW]{background:#3ddc84;color:#000}
+code{font:15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+#asked{display:block;font-size:19px;margin:14px 0 2px}
+#why{padding-left:20px;color:var(--soft)}
+#hash{display:block;font-size:12px;color:var(--soft)}
+.two{display:flex;gap:10px;margin-top:18px}.two button{flex:1}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:22px 0 12px}.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold)}
+#gate{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
+#log{list-style:none;padding:0;margin:0}#log li{padding:14px 0;border-bottom:1px solid var(--line)}
+#log b{margin-right:12px;color:#ff7a70}#log li[data-status=ALLOWED] b{color:#3ddc84}#log p{margin:4px 0 0;color:var(--soft)}
+footer{margin-top:44px;color:var(--soft);font-size:15px}a{color:var(--gold)}summary{cursor:pointer}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Your AI agent has to ask first</h1>
+<p class="lead">Play both sides. Send an action as the agent, then decide on the phone. This page uses AgentGate's real risk rules and signature checks. Nothing you type is ever run or sent anywhere.</p>
+<div class="grid"><section><h2>The agent</h2>
+<div id="samples"><button type="button" data-sample="drop">Drop a table</button><button type="button" data-sample="push">Force push</button><button type="button" data-sample="env">Read secrets</button><button type="button" data-sample="test">Run tests</button></div>
+<form id="form"><label for="type">Type</label><select id="type"><option>sql</option><option>shell</option><option>git</option><option>deploy</option><option>file</option><option>network</option><option>unknown</option></select>
+<label for="command">Command</label><input id="command" required maxlength="300" value="DROP TABLE customers" autocomplete="off">
+<label for="target">Target</label><input id="target" required maxlength="200" value="production-db" autocomplete="off">
+<button class="main">Send to phone</button></form>
+<label class="check"><input type="checkbox" id="tamper"><span>Cheat: secretly change the command after it is approved</span></label>
+<button type="button" id="replay" disabled>Cheat: reuse the last approval</button></section>
+<section aria-labelledby="ph"><h2 id="ph">Your phone</h2><div id="phone" aria-live="polite"><p id="idle">Waiting for the agent.</p>
+<div id="request" hidden><span id="risk"></span><code id="asked"></code><span>on <code id="on"></code></span><ul id="why"></ul><span>Fingerprint you are signing</span><code id="hash"></code>
+<div class="two"><button type="button" id="deny">Deny</button><button type="button" class="main" id="approve">Approve</button></div></div></div></section></div>
+<section id="gate" aria-live="polite"><h2>What the gate decided</h2><p id="empty">No decisions yet.</p><ul id="log"></ul></section>
+<footer><p>The full project runs across a laptop and a real phone, with fingerprint or PIN checks on the phone. <a href="https://github.com/varunearle/-AgentGate">See the code</a>.</p>
+<details><summary>Privacy and terms</summary><p>Privacy: this page has no accounts, cookies or analytics. What you type stays in this tab and is gone when you close it. GitHub hosts the page and may log visits.</p><p>Terms: this is a free demo, provided as is, without any guarantee. Do not rely on it to protect a real system.</p></details></footer>
+</main><script type="module" src="main.js"></script></body></html>
